@@ -1,5 +1,6 @@
 // src/steps/ReviewStep.tsx
 import { usePathContext } from '@daltonr/pathwrite-react'
+import type { PathDefinition } from '@daltonr/pathwrite-core'
 import { rejectPath } from '../paths/rejectPath'
 import type { DocumentData } from '../types'
 
@@ -15,7 +16,7 @@ export function ReviewStep() {
       <div className="document-content">{content}</div>
       <div className="step-actions review-actions">
         <button
-          onClick={() => startSubPath(rejectPath as any, snapshot.data)}
+          onClick={() => startSubPath(rejectPath as PathDefinition, snapshot.data)}
           className="reject-btn"
         >
           Reject

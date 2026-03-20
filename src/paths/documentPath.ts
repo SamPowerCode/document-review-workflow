@@ -16,7 +16,7 @@ export const documentPath: PathDefinition<DocumentData> = {
         const data = subPathData as DocumentData
         return {
           rejectionReason: data.rejectionReason,
-          revisionCount: (data.revisionCount ?? 0) + 1,
+          revisionCount: data.revisionCount ?? 0,
           content: data.content,
         }
       },

@@ -1,5 +1,6 @@
 // src/App.tsx
 import { PathShell } from '@daltonr/pathwrite-react'
+import type { PathDefinition } from '@daltonr/pathwrite-core'
 import '@daltonr/pathwrite-react/styles.css'
 import './App.css'
 import { documentPath } from './paths/documentPath'
@@ -21,7 +22,7 @@ function App() {
   return (
     <div className="app-wrapper">
       <PathShell
-        path={documentPath as any}
+        path={documentPath as PathDefinition}
         initialData={initialData}
         onComplete={(data) => console.log('Workflow complete:', data)}
         steps={{
