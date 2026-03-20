@@ -12,12 +12,14 @@ export const documentPath: PathDefinition<DocumentData> = {
     {
       id: 'review',
       title: 'Review Document',
-      onSubPathComplete: (parentData, subPathData) => ({
-        ...parentData,
-        rejectionReason: subPathData.rejectionReason ?? parentData.rejectionReason,
-        content: subPathData.content ?? parentData.content,
-        revisionCount: subPathData.revisionCount ?? parentData.revisionCount,
-      }),
+      onSubPathComplete: (_subPathId, subPathData) => {
+        const data = subPathData as DocumentData
+        return {
+          rejectionReason: data.rejectionReason,
+          revisionCount: (data.revisionCount ?? 0) + 1,
+          content: data.content,
+        }
+      },
     },
     {
       id: 'approved',

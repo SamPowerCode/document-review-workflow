@@ -21,7 +21,7 @@ function App() {
   return (
     <div className="app-wrapper">
       <PathShell
-        path={documentPath}
+        path={documentPath as any}
         initialData={initialData}
         onComplete={(data) => console.log('Workflow complete:', data)}
         steps={{

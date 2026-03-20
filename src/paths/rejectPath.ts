@@ -8,7 +8,7 @@ export const rejectPath: PathDefinition<DocumentData> = {
     {
       id: 'reject-reason',
       title: 'Rejection Reason',
-      canMoveNext: (data) => !!data.rejectionReason?.trim(),
+      canMoveNext: (ctx) => !!ctx.data.rejectionReason?.trim(),
     },
     {
       id: 'revision',

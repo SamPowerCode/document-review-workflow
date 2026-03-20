@@ -15,7 +15,7 @@ export function ReviewStep() {
       <div className="document-content">{content}</div>
       <div className="step-actions review-actions">
         <button
-          onClick={() => startSubPath(rejectPath, snapshot.data)}
+          onClick={() => startSubPath(rejectPath as any, snapshot.data)}
           className="reject-btn"
         >
           Reject
